@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rose-velvet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bouchra Ouammou — Software Engineer &amp; Creative Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. GIRLY-TECH THEMES & TOKENS
+       ========================================= */
+    :root {
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Theme 1: Rose Velvet (Glamorous Dark Plum & Pink) */
+    [data-theme="rose-velvet"] {
+      --bg: #110714;
+      --bg-elevated: rgba(31, 12, 38, 0.78);
+      --card: rgba(37, 15, 45, 0.68);
+      --card-solid: #210d29;
+      --text: #fdf2f8;
+      --text-muted: #e5b8d7;
+      --accent: #ff5ca8;
+      --accent-2: #c084fc;
+      --accent-3: #fda4af;
+      --accent-glow: rgba(255, 92, 168, 0.25);
+      --border: rgba(244, 114, 182, 0.22);
+      --grid-line: rgba(255, 92, 168, 0.05);
+      --success: #6ee7b7;
+      --canvas-rgb: 255, 110, 185;
+    }
+
+    /* Theme 2: Blush Blossom (Light Cotton Candy & Rose Gold) */
+    [data-theme="blush-blossom"] {
+      --bg: #fff5f9;
+      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --card: rgba(255, 255, 255, 0.85);
+      --card-solid: #ffffff;
+      --text: #3b0724;
+      --text-muted: #7c3a5f;
+      --accent: #db2777;
+      --accent-2: #9333ea;
+      --accent-3: #f43f5e;
+      --accent-glow: rgba(219, 39, 119, 0.16);
+      --border: rgba(219, 39, 119, 0.16);
+      --grid-line: rgba(219, 39, 119, 0.05);
+      --success: #059669;
+      --canvas-rgb: 219, 39, 119;
+    }
+
+    /* Theme 3: Lavender Dream (Pastel Twilight) */
+    [data-theme="lavender-dream"] {
+      --bg: #120b24;
+      --bg-elevated: rgba(28, 18, 56, 0.78);
+      --card: rgba(34, 22, 66, 0.68);
+      --card-solid: #1e133b;
+      --text: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --accent: #f472b6;
+      --accent-2: #a78bfa;
+      --accent-3: #fbcfe8;
+      --accent-glow: rgba(167, 139, 250, 0.25);
+      --border: rgba(167, 139, 250, 0.24);
+      --grid-line: rgba(167, 139, 250, 0.05);
+      --success: #5eead4;
+      --canvas-rgb: 192, 132, 252;
+    }
+
+    /* =========================================
+       2. BASE STYLES & BACKGROUND GLOW
+       ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(115px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: var(--accent);
+      top: -120px;
+      right: -100px;
+      opacity: 0.2;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent-2);
+      bottom: 4%;
+      left: -120px;
+      opacity: 0.18;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       3. FLOATING GLASS NAVBAR
+       ========================================= */
+    .nav-wrapper {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      width: 100%;
+      z-index: 900;
+      padding: 0 16px;
+    }
+
+    nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .brand-gem {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -4px var(--accent-glow);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       4. HERO SECTION
+       ========================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .status-pill:hover {
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .hero-hello {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: var(--accent-3);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.2vw, 4.3rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typewriter-wrap {
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.8vw, 1.18rem);
+      color: var(--accent);
+      margin-bottom: 22px;
+      min-height: 30px;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 9px;
+      height: 1.1em;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 550px;
+      margin-bottom: 34px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 13px 26px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 10px 28px -6px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.08);
+    }
+
+    .btn-glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* Interactive Code Window */
+    .code-window {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+      transition: var(--transition);
+    }
+
+    .code-window:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 92, 168, 0.06);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-p { background: #ff5ca8; }
+    .dot-l { background: #c084fc; }
+    .dot-m { background: #5eead4; }
+
+    .code-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .run-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--accent-glow);
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .run-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .code-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.72;
+      overflow-x: auto;
+    }
+
+    .kw { color: #c084fc; }
+    .var { color: #f472b6; }
+    .str { color: #5eead4; }
+    .prop { color: #fda4af; }
+    .num { color: #fde047; }
+
+    [data-theme="blush-blossom"] .kw { color: #9333ea; }
+    [data-theme="blush-blossom"] .var { color: #db2777; }
+    [data-theme="blush-blossom"] .str { color: #0d9488; }
+    [data-theme="blush-blossom"] .prop { color: #be185d; }
+    [data-theme="blush-blossom"] .num { color: #d97706; }
+
+    .code-console {
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      background: rgba(255, 92, 168, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    .code-console.visible {
+      display: block;
+    }
+
+    /* =========================================
+       5. SECTIONS & BENTO GRID
+       ========================================= */
+    section {
+      padding: 92px 0;
+    }
+
+    .section-head {
+      margin-bottom: 46px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -15px var(--accent-glow);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-12 { grid-column: span 12; }
+
+    .bento-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bento-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .clock-display {
+      font-family: var(--font-mono);
+      font-size: 2.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 12px 0 4px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.45rem;
+      font-family: var(--font-display);
+      color: var(--accent);
+    }
+
+    .mini-stat span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Mood/Focus Switcher inside Bento */
+    .vibe-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .vibe-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .vibe-pill.active,
+    .vibe-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       6. TIMELINE & INTERACTIVE SKILLS
+       ========================================= */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -35px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .timeline-org {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    /* Skills Filter */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-tab {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .skills-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .skill-tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .skill-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .skill-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .skill-bar-bg {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* =========================================
+       7. PROJECTS & ARCHITECTURE CARDS
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 22px 50px -15px var(--accent-glow);
+    }
+
+    .project-visual {
+      height: 170px;
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.14), rgba(192, 132, 252, 0.16));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .project-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .project-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-body h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .project-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inspect-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inspect-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       8. PROCESS & CONTACT
+       ========================================= */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .process-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: var(--transition);
+    }
+
+    .process-step:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .process-step h3 {
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+    }
+
+    .process-step p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .email-copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin: 24px 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       9. MODALS, TERMINAL & TOAST
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 5, 20, 0.75);
+      backdrop-filter: blur(10px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .arch-diagram-box {
+      background: #140819;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .terminal-box {
+      background: #14081a;
+      border: 1px solid rgba(255, 92, 168, 0.35);
+      border-radius: var(--radius-lg);
+      max-width: 740px;
+      width: 100%;
+      height: 470px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      color: #fdf2f8;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .terminal-output {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 92, 168, 0.2);
+      background: #1d0c26;
+      gap: 10px;
+    }
+
+    .terminal-prompt {
+      color: #ff5ca8;
+      font-weight: 600;
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fdf2f8;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card-solid);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      box-shadow: 0 15px 35px var(--accent-glow);
+      z-index: 1500;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-7, .span-5, .span-12 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--card-solid);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sparkle Constellation & Burst Canvas -->
+  <canvas id="bgCanvas"></canvas>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Floating Glass Navbar -->
+  <div class="nav-wrapper">
+    <nav>
+      <a href="#" class="brand">
+        <span class="brand-gem"></span>
+        <span>Bouchra<span style="color:var(--accent)">.Ouammou</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="sparkleBtn" title="Trigger Sparkle Burst">&#10024; Sparkle</button>
+        <button class="icon-btn" id="terminalTrigger" title="Open CLI Shell (Press /)">&gt;_</button>
+        <button class="icon-btn" id="themeCycleBtn" title="Switch Color Palette">
+          <span id="themeLabel">Rose Velvet</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">&#9776;</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill mono" id="heroStatusPill" title="Click for sparkle!">
+            <span class="pulse-dot"></span>
+            <span>Software Engineer &middot; Open to Exciting Roles</span>
+          </div>
+
+          <p class="hero-hello">&#10024; Hello, my name is</p>
+          <h1>
+            <span class="gradient-text">Bouchra Ouammou.</span>
+          </h1>
+
+          <div class="typewriter-wrap">
+            <span>&gt; </span><span id="typewriter"></span><span class="cursor-blink"></span>
+          </div>
+
+          <p class="hero-desc">
+            I'm an <strong class="serif-italic" style="color:var(--accent); font-size:1.12rem;">Engineer &amp; Developer</strong> who crafts elegant, high-performing web applications and resilient backend architectures—where clean code meets thoughtful, human-centered design.
+          </p>
+
+          <div class="btn-row">
+            <a href="#projects" class="btn btn-primary">Explore My Work &#10024;</a>
+            <button class="btn btn-glass" id="openCliHero">Launch Interactive CLI (&gt;_)</button>
+          </div>
+        </div>
+
+        <!-- Interactive Code Profile Card -->
+        <div class="code-window">
+          <div class="code-header">
+            <div class="window-dots">
+              <span class="dot-p"></span>
+              <span class="dot-l"></span>
+              <span class="dot-m"></span>
+            </div>
+            <span class="code-title">bouchraOuammou.config.ts</span>
+            <button class="run-btn" id="runConfigBtn">&#9654; Run Magic</button>
+          </div>
+          <div class="code-body">
+<pre><code><span class="kw">export const</span> <span class="var">engineer</span> = {
+  <span class="prop">fullName</span>: <span class="str">"Bouchra Ouammou"</span>,
+  <span class="prop">role</span>: <span class="str">"Software Engineer &amp; Developer"</span>,
+  <span class="prop">location</span>: <span class="str">"Morocco &#127474;&#127462; · Remote Global"</span>,
+  <span class="prop">superpowers</span>: [
+    <span class="str">"TypeScript"</span>, <span class="str">"React &amp; Next.js"</span>,
+    <span class="str">"Node.js"</span>, <span class="str">"Python"</span>, <span class="str">"Cloud &amp; Docker"</span>
+  ],
+  <span class="prop">aesthetic</span>: <span class="str">"Clean Code + Creative Polish"</span>,
+  <span class="prop">sparkleMode</span>: <span class="num">true</span>
+};</code></pre>
+          </div>
+          <div class="code-console" id="codeConsole"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT BENTO SECTION -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">01 / Engineering Story</span>
+        <h2>Precision Meets <span class="serif-italic" style="color:var(--accent);">Creativity</span></h2>
+        <p>Hello! I'm Bouchra Ouammou—turning bold ideas into scalable software with care and craft.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Bio Card -->
+        <div class="bento-card span-7 reveal">
+          <h3>&#128142; Meet Bouchra Ouammou</h3>
+          <p>
+            As a Software Engineer, I love solving complex architectural puzzles while making every user interaction feel effortless and joyful. From designing robust APIs and relational databases to polishing responsive interfaces, I bring both analytical rigor and creative flair to every build.
+          </p>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong>99.9%</strong>
+              <span>Reliability Focus</span>
+            </div>
+            <div class="mini-stat">
+              <strong>20+</strong>
+              <span>Projects &amp; APIs Built</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Full-Stack</strong>
+              <span>Design to Deployment</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Clock & Interactive Vibe Card -->
+        <div class="bento-card span-5 reveal">
+          <h3>&#127800; Live Studio &amp; Vibe</h3>
+          <p>Engineering from Morocco across global timezones.</p>
+          <div class="clock-display" id="liveClock">--:--:--</div>
+          <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">Africa/Casablanca (GMT+1)</span>
+
+          <div style="margin-top: 16px;">
+            <span class="mono" style="font-size: 0.75rem; color: var(--accent);">CURRENT MOOD (CLICK TO SWITCH):</span>
+            <div class="vibe-pills" id="vibePills">
+              <button class="vibe-pill active" data-msg="Deep-diving into clean system architecture!">&#128187; Architecting</button>
+              <button class="vibe-pill" data-msg="Crafting silky-smooth UI animations!">&#10024; UI Polish</button>
+              <button class="vibe-pill" data-msg="Fueled by iced latte & TypeScript!">&#9749; Coffee Mode</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Timeline -->
+        <div class="bento-card span-12 reveal">
+          <h3 style="margin-bottom: 24px;">&#128214; Journey &amp; Credentials</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">2024 — PRESENT</div>
+              <h4>Software &amp; Full-Stack Engineer</h4>
+              <div class="timeline-org">Cloud Platforms &amp; Product Engineering</div>
+              <p style="font-size: 0.92rem; color: var(--text-muted);">
+                Leading end-to-end development of scalable web applications, optimizing database performance, and automating Dockerized CI/CD pipelines.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">2022 — 2024</div>
+              <h4>Software Developer</h4>
+              <div class="timeline-org">Interactive Web &amp; API Systems</div>
+              <p style="font-size: 0.92rem; color: var(--text-muted);">
+                Crafted accessible React/TypeScript interfaces and resilient REST/GraphQL services with comprehensive automated testing.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">2017 — 2022</div>
+              <h4>Engineering Degree in Computer Science &amp; Software Engineering</h4>
+              <div class="timeline-org">National School of Engineering</div>
+              <p style="font-size: 0.92rem; color: var(--text-muted);">
+                Graduated with strong foundations in distributed systems, software architecture, algorithms, databases, and human-computer interaction.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SKILLS MATRIX -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">02 / Technical Toolkit</span>
+        <h2>Interactive Stack Matrix</h2>
+        <p>Filter by layer or click any skill card for a quick burst of pastel energy.</p>
+      </div>
+
+      <div class="filter-tabs reveal" id="skillFilters">
+        <button class="filter-tab active" data-filter="all">All Stack</button>
+        <button class="filter-tab" data-filter="frontend">Frontend &amp; UI</button>
+        <button class="filter-tab" data-filter="backend">Backend &amp; Data</button>
+        <button class="filter-tab" data-filter="devops">Cloud &amp; DevOps</button>
+      </div>
+
+      <div class="skills-matrix reveal" id="skillsMatrix"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">03 / Featured Builds</span>
+        <h2>Creative Engineering Projects</h2>
+        <p>Click <strong>"Inspect Architecture"</strong> on any card to explore the system diagram and technical decisions.</p>
+      </div>
+
+      <div class="projects-grid reveal" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">04 / Workflow</span>
+        <h2>How I Bring Ideas to Life</h2>
+        <p>Structured engineering discipline wrapped in creative attention to detail.</p>
+      </div>
+
+      <div class="process-grid reveal">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <h3>Discover &amp; Design</h3>
+          <p>Map user flows, API contracts, and clean database schemas before coding so everything scales smoothly.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <h3>Build with Craft</h3>
+          <p>Write modular, strongly-typed code and responsive interfaces that feel effortless across every screen.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <h3>Test &amp; Secure</h3>
+          <p>Validate edge cases with automated tests, strict validation, and zero-trust security best practices.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <h3>Ship &amp; Shine</h3>
+          <p>Deploy via automated pipelines with monitoring, fast load times, and joyful micro-interactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">05 / Let's Connect</span>
+        <h2>Say Hello to <span class="serif-italic" style="color:var(--accent);">Bouchra Ouammou</span></h2>
+        <p>Looking for a passionate Software Engineer or want to collaborate on a creative build? Let's talk!</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div class="contact-card">
+          <div>
+            <h3>Direct Channels &#128140;</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+              Copy my email in one click or explore my engineering profiles below.
+            </p>
+
+            <div class="email-copy-box">
+              <span id="emailText">bouchra.ouammou@devmail.io</span>
+              <button class="copy-btn" id="copyEmailBtn">Copy</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="mono" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">LINKS &amp; PROFILE</p>
+            <div class="social-row">
+              <a href="https://github.com/" target="_blank" class="btn btn-glass">GitHub</a>
+              <a href="https://linkedin.com/" target="_blank" class="btn btn-glass">LinkedIn</a>
+              <button class="btn btn-glass" id="printResumeBtn">&#128424; Print Profile</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-card" id="contactForm">
+          <div class="form-field">
+            <label for="cName">Your Name</label>
+            <input type="text" id="cName" required placeholder="e.g. Sarah / Engineering Manager" />
+          </div>
+          <div class="form-field">
+            <label for="cEmail">Email Address</label>
+            <input type="email" id="cEmail" required placeholder="you@company.com" />
+          </div>
+          <div class="form-field">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" rows="4" required placeholder="Hello Bouchra Ouammou, let's build something amazing..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Send Message &#10024;
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p class="mono">Designed &amp; Engineered with &#128150; by <strong>Bouchra Ouammou</strong> &middot; <span id="yearSpan"></span> &middot; Press <kbd style="padding:2px 6px; border:1px solid var(--border); border-radius:4px;">/</kbd> for CLI</p>
+    </div>
+  </footer>
+
+  <!-- ARCHITECTURE MODAL -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeProjectModal">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CLI TERMINAL -->
+  <div class="modal-backdrop" id="terminalModal">
+    <div class="terminal-box">
+      <div class="code-header" style="background: #1d0c26; border-color: rgba(255,92,168,0.2);">
+        <div class="window-dots">
+          <span class="dot-p" id="closeCliDot" style="cursor:pointer;"></span>
+          <span class="dot-l"></span>
+          <span class="dot-m"></span>
+        </div>
+        <span class="code-title">bouchra-ouammou@studio: ~</span>
+        <button class="run-btn" id="closeCliBtn">ESC / Close</button>
+      </div>
+      <div class="terminal-output" id="terminalOutput">
+        <div><span style="color:#ff5ca8;">&#10024; Bouchra Ouammou Interactive Shell v2.6</span></div>
+        <div style="color:#e5b8d7; margin-bottom: 10px;">Type <span style="color:#5eead4;">help</span> to see commands, or try <span style="color:#ff5ca8;">sparkle</span>!</div>
+      </div>
+      <div class="terminal-input-row">
+        <span class="terminal-prompt">bouchra@ouammou:~$</span>
+        <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" placeholder="Try: whoami, skills, projects, sparkle, theme..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================
+       1. YEAR & TOAST HELPER
+       ========================================= */
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+    }
+
+    /* =========================================
+       2. SPARKLE BURST + CONSTELLATION CANVAS
+       ========================================= */
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [], sparkles = [];
+    const mouse = { x: null, y: null };
+    const sparklePalette = ['#ff5ca8', '#c084fc', '#fda4af', '#fde047', '#5eead4'];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(Math.floor((width * height) / 18000), 70);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 0.8
+      }));
+    }
+
+    function spawnSparkleBurst(cx, cy, amount = 24) {
+      const originX = cx ?? width / 2;
+      const originY = cy ?? height / 3;
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.5 + 1.5;
+        sparkles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: Math.random() * 5 + 3,
+          alpha: 1,
+          color: sparklePalette[Math.floor(Math.random() * sparklePalette.length)]
+        });
+      }
+    }
+
+    function drawStar(x, y, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const angle = (i * Math.PI) / 2;
+        ctx.lineTo(x + Math.cos(angle) * r, y + Math.sin(angle) * r);
+        ctx.lineTo(x + Math.cos(angle + Math.PI / 4) * (r * 0.35), y + Math.sin(angle + Math.PI / 4) * (r * 0.35));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      if (Math.random() < 0.22) {
+        sparkles.push({
+          x: e.clientX + (Math.random() - 0.5) * 14,
+          y: e.clientY + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8 - 0.4,
+          size: Math.random() * 4 + 2.5,
+          alpha: 0.85,
+          color: sparklePalette[Math.floor(Math.random() * sparklePalette.length)]
+        });
+      }
+    });
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue('--canvas-rgb').trim() || '255, 110, 185';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, 0.5)`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 125) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 125)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.04;
+        s.alpha -= 0.02;
+        if (s.alpha <= 0) {
+          sparkles.splice(i, 1);
+        } else {
+          drawStar(s.x, s.y, s.size, s.color, s.alpha);
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    resizeCanvas();
+    animateCanvas();
+
+    document.getElementById('sparkleBtn').addEventListener('click', (e) => {
+      const rect = e.target.getBoundingClientRect();
+      spawnSparkleBurst(rect.left + rect.width / 2, rect.bottom + 15, 32);
+      showToast('Sparkle mode activated! ✨');
+    });
+
+    document.getElementById('heroStatusPill').addEventListener('click', (e) => {
+      const rect = e.target.getBoundingClientRect();
+      spawnSparkleBurst(rect.left + rect.width / 2, rect.top, 24);
+    });
+
+    /* =========================================
+       3. THEME SWITCHER (3 GIRLY PALETTES)
+       ========================================= */
+    const themes = [
+      { id: 'rose-velvet', label: 'Rose Velvet' },
+      { id: 'blush-blossom', label: 'Blush Blossom' },
+      { id: 'lavender-dream', label: 'Lavender Dream' }
+    ];
+    let currentThemeIdx = 0;
+    const themeBtn = document.getElementById('themeCycleBtn');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function setTheme(idx) {
+      currentThemeIdx = idx;
+      const t = themes[idx];
+      document.documentElement.setAttribute('data-theme', t.id);
+      themeLabel.textContent = t.label;
+      showToast(`Palette switched to ${t.label} 🌸`);
+    }
+
+    themeBtn.addEventListener('click', (e) => {
+      setTheme((currentThemeIdx + 1) % themes.length);
+      const rect = e.target.getBoundingClientRect();
+      spawnSparkleBurst(rect.left, rect.bottom + 10, 16);
+    });
+
+    /* =========================================
+       4. MOBILE MENU
+       ========================================= */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    /* =========================================
+       5. TYPEWRITER
+       ========================================= */
+    const roles = [
+      'Software Engineer & Developer',
+      'Full-Stack TypeScript Builder',
+      'Creative Systems Architect',
+      'Clean Code & UI Enthusiast'
+    ];
+    const typeEl = document.getElementById('typewriter');
+    let roleIdx = 0, charIdx = 0, isDeleting = false;
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        typeEl.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typeEl.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 35 : 68);
+    }
+    typeLoop();
+
+    /* =========================================
+       6. RUN MAGIC CODE DIAGNOSTIC
+       ========================================= */
+    const runConfigBtn = document.getElementById('runConfigBtn');
+    const codeConsole = document.getElementById('codeConsole');
+
+    runConfigBtn.addEventListener('click', (e) => {
+      codeConsole.classList.add('visible');
+      codeConsole.innerHTML = 'Compiling Bouchra Ouammou profile...';
+      const rect = e.target.getBoundingClientRect();
+      spawnSparkleBurst(rect.left, rect.top, 20);
+      setTimeout(() => {
+        codeConsole.innerHTML =
+          '&#10024; Engineering Skills: Verified (100%)<br>' +
+          '&#127800; Creative Aesthetics: Maximum Glow<br>' +
+          '&#10004; Ready to build your next flagship product!';
+      }, 450);
+    });
+
+    /* =========================================
+       7. LIVE MOROCCO CLOCK & VIBE TOGGLE
+       ========================================= */
+    function updateClock() {
+      const now = new Date();
+      try {
+        const timeStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Casablanca',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(now);
+        document.getElementById('liveClock').textContent = timeStr;
+      } catch (e) {
+        document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 8);
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    document.getElementById('vibePills').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('vibe-pill')) return;
+      document.querySelectorAll('.vibe-pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      showToast(e.target.dataset.msg);
+      const rect = e.target.getBoundingClientRect();
+      spawnSparkleBurst(rect.left + rect.width / 2, rect.top, 14);
+    });
+
+    /* =========================================
+       8. INTERACTIVE SKILLS MATRIX
+       ========================================= */
+    const skillsData = [
+      { name: 'TypeScript / JS', cat: 'frontend', label: 'Frontend', level: 95 },
+      { name: 'React & Next.js', cat: 'frontend', label: 'Frontend', level: 93 },
+      { name: 'CSS3 & Animations', cat: 'frontend', label: 'UI Craft', level: 95 },
+      { name: 'Node.js & Express', cat: 'backend', label: 'Backend', level: 90 },
+      { name: 'Python & FastAPI', cat: 'backend', label: 'Backend', level: 88 },
+      { name: 'Java / Spring Boot', cat: 'backend', label: 'Backend', level: 85 },
+      { name: 'PostgreSQL & Redis', cat: 'backend', label: 'Data', level: 89 },
+      { name: 'REST & GraphQL', cat: 'backend', label: 'APIs', level: 92 },
+      { name: 'Docker & Kubernetes', cat: 'devops', label: 'DevOps', level: 84 },
+      { name: 'CI/CD Automation', cat: 'devops', label: 'Pipelines', level: 88 },
+      { name: 'Cloud Architecture', cat: 'devops', label: 'Cloud', level: 84 },
+      { name: 'Automated Testing', cat: 'devops', label: 'Quality', level: 90 }
+    ];
+
+    const skillsMatrix = document.getElementById('skillsMatrix');
+    function renderSkills(filter = 'all') {
+      const filtered = filter === 'all' ? skillsData : skillsData.filter(s => s.cat === filter);
+      skillsMatrix.innerHTML = filtered.map(s => `
+        <div class="skill-tile" onclick="sparkSkill(event, '${s.name}')">
+          <div class="skill-tile-top">
+            <span class="skill-name">${s.name}</span>
+            <span class="skill-cat">${s.label}</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="width: ${s.level}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderSkills();
+
+    window.sparkSkill = function(e, name) {
+      spawnSparkleBurst(e.clientX, e.clientY, 12);
+      showToast(`${name} — Core stack ready! ✨`);
+    };
+
+    document.getElementById('skillFilters').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-tab')) return;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderSkills(e.target.dataset.filter);
+    });
+
+    /* =========================================
+       9. PROJECTS & ARCHITECTURE MODALS
+       ========================================= */
+    const projectsData = [
+      {
+        id: 'velvetflow',
+        title: 'AtlasFlow Orchestrator',
+        badge: '99.98% Uptime',
+        summary: 'Event-driven workflow platform processing 15,000+ async jobs/min with real-time telemetry and graceful recovery.',
+        stack: ['TypeScript', 'Node.js', 'Redis', 'PostgreSQL', 'Docker'],
+        problem: 'Monolithic scheduled tasks caused race conditions and silent failures during high-volume enterprise imports.',
+        solution: 'Architected an event-driven worker queue using Redis Streams, idempotent handlers, and a silky real-time React monitoring dashboard.',
+        previewSvg: `
+          <svg width="240" height="100" viewBox="0 0 240 100" fill="none">
+            <rect x="10" y="32" width="52" height="36" rx="10" stroke="#ff5ca8" stroke-width="2"/>
+            <text x="36" y="54" fill="#ff5ca8" font-size="10" font-family="monospace" text-anchor="middle">API</text>
+            <path d="M62 50 H92" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="92" y="32" width="56" height="36" rx="10" stroke="#c084fc" stroke-width="2"/>
+            <text x="120" y="54" fill="#c084fc" font-size="10" font-family="monospace" text-anchor="middle">QUEUE</text>
+            <path d="M148 50 H178" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="178" y="14" width="52" height="28" rx="8" stroke="#5eead4" stroke-width="2"/>
+            <text x="204" y="32" fill="#5eead4" font-size="9" font-family="monospace" text-anchor="middle">Worker 1</text>
+            <rect x="178" y="58" width="52" height="28" rx="8" stroke="#5eead4" stroke-width="2"/>
+            <text x="204" y="76" fill="#5eead4" font-size="9" font-family="monospace" text-anchor="middle">Worker 2</text>
+          </svg>
+        `,
+        architectureDiagram: `
+          <svg width="100%" height="150" viewBox="0 0 560 150" fill="none">
+            <rect x="15" y="50" width="95" height="50" rx="10" fill="rgba(255,92,168,0.12)" stroke="#ff5ca8" stroke-width="1.8"/>
+            <text x="62" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">React UI</text>
+            <line x1="110" y1="75" x2="155" y2="75" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="155" y="50" width="105" height="50" rx="10" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.8"/>
+            <text x="207" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">API Gateway</text>
+            <line x1="260" y1="75" x2="305" y2="75" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="305" y="20" width="105" height="45" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8"/>
+            <text x="357" y="47" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">Redis Streams</text>
+            <rect x="305" y="85" width="105" height="45" rx="10" fill="rgba(253,164,175,0.12)" stroke="#fda4af" stroke-width="1.8"/>
+            <text x="357" y="112" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">PostgreSQL</text>
+            <line x1="410" y1="42" x2="450" y2="75" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="450" y="50" width="95" height="50" rx="10" fill="rgba(255,92,168,0.12)" stroke="#ff5ca8" stroke-width="1.8"/>
+            <text x="497" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">K8s Workers</text>
+          </svg>
+        `
+      },
+      {
+        id: 'aurastudio',
+        title: 'AuraAI Knowledge Studio',
+        badge: '< 400ms RAG',
+        summary: 'Smart RAG knowledge assistant empowering teams to search, summarize, and verify technical docs using semantic vector embeddings.',
+        stack: ['Python', 'FastAPI', 'pgvector', 'Next.js', 'Docker'],
+        problem: 'Engineers wasted hours searching across scattered PDFs, wikis, and API documentation during onboarding.',
+        solution: 'Built a document chunking & embedding pipeline powered by pgvector hybrid search, FastAPI streaming, and an intuitive Next.js chat workspace.',
+        previewSvg: `
+          <svg width="240" height="100" viewBox="0 0 240 100" fill="none">
+            <circle cx="45" cy="50" r="22" stroke="#c084fc" stroke-width="2"/>
+            <text x="45" y="54" fill="#c084fc" font-size="9" font-family="monospace" text-anchor="middle">DOCS</text>
+            <path d="M67 50 H102" stroke="#fda4af" stroke-width="2"/>
+            <polygon points="120,22 150,50 120,78 90,50" stroke="#ff5ca8" stroke-width="2" fill="none"/>
+            <text x="120" y="54" fill="#ff5ca8" font-size="9" font-family="monospace" text-anchor="middle">VEC</text>
+            <path d="M150 50 H178" stroke="#fda4af" stroke-width="2"/>
+            <rect x="178" y="32" width="50" height="36" rx="10" stroke="#5eead4" stroke-width="2"/>
+            <text x="203" y="54" fill="#5eead4" font-size="9" font-family="monospace" text-anchor="middle">AI</text>
+          </svg>
+        `,
+        architectureDiagram: `
+          <svg width="100%" height="150" viewBox="0 0 560 150" fill="none">
+            <rect x="20" y="50" width="100" height="50" rx="10" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.8"/>
+            <text x="70" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">Doc Parser</text>
+            <line x1="120" y1="75" x2="165" y2="75" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="165" y="50" width="110" height="50" rx="10" fill="rgba(255,92,168,0.12)" stroke="#ff5ca8" stroke-width="1.8"/>
+            <text x="220" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">pgvector DB</text>
+            <line x1="275" y1="75" x2="320" y2="75" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="320" y="50" width="105" height="50" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8"/>
+            <text x="372" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">FastAPI RAG</text>
+            <line x1="425" y1="75" x2="455" y2="75" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="455" y="50" width="90" height="50" rx="10" fill="rgba(253,164,175,0.12)" stroke="#fda4af" stroke-width="1.8"/>
+            <text x="500" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">Next.js UI</text>
+          </svg>
+        `
+      },
+      {
+        id: 'roseshield',
+        title: 'RoseShield Zero-Trust IAM',
+        badge: 'OAuth2 / OIDC',
+        summary: 'Centralized authentication and role-based access gateway protecting distributed microservices with rotating JWTs and rate limiting.',
+        stack: ['Java', 'Spring Boot', 'OAuth2', 'Redis', 'PostgreSQL'],
+        problem: 'Microservices had duplicated auth checks, causing inconsistent security policies and token management overhead.',
+        solution: 'Engineered a unified OIDC identity gateway with asymmetric RS256 key rotation, Redis revocation lists, and fine-grained RBAC rules.',
+        previewSvg: `
+          <svg width="240" height="100" viewBox="0 0 240 100" fill="none">
+            <path d="M120 14 L158 28 V52 C158 72 140 84 120 90 C100 84 82 72 82 52 V28 L120 14 Z" stroke="#ff5ca8" stroke-width="2"/>
+            <circle cx="120" cy="48" r="9" stroke="#5eead4" stroke-width="2"/>
+            <path d="M120 57 V68" stroke="#5eead4" stroke-width="2"/>
+          </svg>
+        `,
+        architectureDiagram: `
+          <svg width="100%" height="150" viewBox="0 0 560 150" fill="none">
+            <rect x="20" y="50" width="95" height="50" rx="10" fill="rgba(255,92,168,0.12)" stroke="#ff5ca8" stroke-width="1.8"/>
+            <text x="67" y="79" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">Client App</text>
+            <line x1="115" y1="75" x2="165" y2="75" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="165" y="40" width="120" height="70" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8"/>
+            <text x="225" y="70" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">RoseShield</text>
+            <text x="225" y="88" fill="#5eead4" font-size="9" font-family="monospace" text-anchor="middle">JWT + RBAC</text>
+            <line x1="285" y1="75" x2="340" y2="45" stroke="#e5b8d7" stroke-width="1.8"/>
+            <line x1="285" y1="75" x2="340" y2="105" stroke="#e5b8d7" stroke-width="1.8"/>
+            <rect x="340" y="20" width="180" height="45" rx="10" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.8"/>
+            <text x="430" y="47" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">Core Service A</text>
+            <rect x="340" y="85" width="180" height="45" rx="10" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.8"/>
+            <text x="430" y="112" fill="#fdf2f8" font-size="11" font-family="monospace" text-anchor="middle">Core Service B</text>
+          </svg>
+        `
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    projectsGrid.innerHTML = projectsData.map(p => `
+      <article class="project-card">
+        <div class="project-visual">
+          <span class="project-badge">${p.badge}</span>
+          ${p.previewSvg}
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>${p.title}</h3>
+            <p>${p.summary}</p>
+            <div class="tag-row">
+              ${p.stack.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="inspect-btn" onclick="openProjectModal('${p.id}')">
+              Inspect Architecture &rarr;
+            </button>
+            <a href="https://github.com/" target="_blank" style="font-size:0.85rem; color:var(--text-muted);">GitHub &#8599;</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    const projectModal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('modalContent');
+
+    window.openProjectModal = function(id) {
+      const p = projectsData.find(item => item.id === id);
+      if (!p) return;
+      modalContent.innerHTML = `
+        <span class="section-eyebrow">${p.badge}</span>
+        <h2 style="margin-bottom: 12px;">${p.title}</h2>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">${p.summary}</p>
+        <div class="arch-diagram-box">
+          <div class="mono" style="font-size:0.75rem; color:#ff5ca8; margin-bottom:10px;">SYSTEM ARCHITECTURE BLUEPRINT</div>
+          ${p.architectureDiagram}
+        </div>
+        <div style="display:grid; gap:16px; margin-top:16px;">
+          <div>
+            <h4 style="color:var(--accent); margin-bottom:4px;">Engineering Challenge</h4>
+            <p style="color:var(--text-muted); font-size:0.93rem;">${p.problem}</p>
+          </div>
+          <div>
+            <h4 style="color:var(--success); margin-bottom:4px;">Solution &amp; Architecture</h4>
+            <p style="color:var(--text-muted); font-size:0.93rem;">${p.solution}</p>
+          </div>
+        </div>
+        <div class="tag-row" style="margin-top:20px;">
+          ${p.stack.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+        </div>
+      `;
+      projectModal.classList.add('open');
+    };
+
+    document.getElementById('closeProjectModal').addEventListener('click', () => projectModal.classList.remove('open'));
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) projectModal.classList.remove('open');
+    });
+
+    /* =========================================
+       10. INTERACTIVE CLI TERMINAL
+       ========================================= */
+    const terminalModal = document.getElementById('terminalModal');
+    const terminalInput = document.getElementById('terminalInput');
+    const terminalOutput = document.getElementById('terminalOutput');
+
+    function openTerminal() {
+      terminalModal.classList.add('open');
+      setTimeout(() => terminalInput.focus(), 100);
+    }
+
+    function closeTerminal() {
+      terminalModal.classList.remove('open');
+    }
+
+    document.getElementById('terminalTrigger').addEventListener('click', openTerminal);
+    document.getElementById('openCliHero').addEventListener('click', openTerminal);
+    document.getElementById('closeCliBtn').addEventListener('click', closeTerminal);
+    document.getElementById('closeCliDot').addEventListener('click', closeTerminal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        openTerminal();
+      }
+      if (e.key === 'Escape') {
+        closeTerminal();
+        projectModal.classList.remove('open');
+      }
+    });
+
+    function printLine(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      div.style.marginBottom = '6px';
+      terminalOutput.appendChild(div);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const raw = terminalInput.value.trim();
+      const cmd = raw.toLowerCase();
+      terminalInput.value = '';
+      if (!raw) return;
+
+      printLine(`<span style="color:#ff5ca8;">bouchra@ouammou:~$</span> ${raw}`);
+
+      switch (cmd) {
+        case 'help':
+          printLine(`<span style="color:#5eead4;">Commands:</span> whoami, skills, projects, sparkle, theme, contact, clear, exit`);
+          break;
+        case 'whoami':
+          printLine(`Hello! My name is <strong>Bouchra Ouammou</strong> — Software Engineer &amp; Developer based in Morocco.`);
+          break;
+        case 'skills':
+          printLine(`<span style="color:#ff5ca8;">Frontend:</span> TypeScript, React, Next.js, CSS Animations<br><span style="color:#c084fc;">Backend:</span> Node.js, Python/FastAPI, Java/Spring, PostgreSQL, Redis<br><span style="color:#5eead4;">Cloud:</span> Docker, Kubernetes, CI/CD`);
+          break;
+        case 'projects':
+          printLine(`1. <strong>AtlasFlow Orchestrator</strong><br>2. <strong>AuraAI Knowledge Studio</strong><br>3. <strong>RoseShield Zero-Trust IAM</strong>`);
+          break;
+        case 'sparkle':
+          spawnSparkleBurst(window.innerWidth / 2, window.innerHeight / 2, 40);
+          printLine(`<span style="color:#fda4af;">&#10024; Sparkles deployed across the screen!</span>`);
+          break;
+        case 'theme':
+          setTheme((currentThemeIdx + 1) % themes.length);
+          printLine(`Switched palette to <span style="color:#5eead4;">${themes[currentThemeIdx].label}</span>.`);
+          break;
+        case 'contact':
+          printLine(`Email: <span style="color:#ff5ca8;">bouchra.ouammou@devmail.io</span>`);
+          break;
+        case 'clear':
+          terminalOutput.innerHTML = '';
+          break;
+        case 'exit':
+          closeTerminal();
+          break;
+        default:
+          printLine(`<span style="color:#fda4af;">Unknown command:</span> "${raw}". Type <span style="color:#5eead4;">help</span>.`);
+      }
+    });
+
+    /* =========================================
+       11. CONTACT, COPY EMAIL & PRINT
+       ========================================= */
+    document.getElementById('copyEmailBtn').addEventListener('click', (e) => {
+      const email = document.getElementById('emailText').textContent;
+      navigator.clipboard.writeText(email).then(() => {
+        showToast('Email copied to clipboard! 💌');
+        const rect = e.target.getBoundingClientRect();
+        spawnSparkleBurst(rect.left, rect.top, 16);
+      }).catch(() => showToast('Email: ' + email));
+    });
+
+    document.getElementById('printResumeBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value;
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight / 2, 30);
+      showToast(`Thank you, ${name}! Message sent to Bouchra Ouammou ✨`);
+      e.target.reset();
+    });
+
+    /* =========================================
+       12. SCROLL REVEAL
+       ========================================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
